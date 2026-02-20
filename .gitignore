@@ -1,0 +1,14 @@
+# Shopify
+.shopify/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.log
+.env
+.env.*

@@ -1,0 +1,123 @@
+/**
+ * Porsche-style premium look & animations
+ * Inspired by https://www.porsche.com/japan/jp/
+ */
+
+:root {
+  --porsche-transition: 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --porsche-hover-scale: 1.02;
+  --porsche-image-zoom: 1.06;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card,
+  .collection-card,
+  .resource-card {
+    transition: transform var(--porsche-transition), box-shadow var(--porsche-transition);
+  }
+
+  .product-card__image,
+  .collection-card__image,
+  .resource-card__image,
+  .card-gallery {
+    overflow: hidden;
+  }
+
+  .product-card__image img,
+  .collection-card__image img,
+  .resource-card__image img,
+  .card-gallery img {
+    transition: transform var(--porsche-transition);
+  }
+
+  .product-card:hover .product-card__image img,
+  .product-card:hover .card-gallery img,
+  .collection-card:hover .collection-card__image img,
+  .resource-card:hover .resource-card__image img {
+    transform: scale(var(--porsche-image-zoom));
+  }
+
+  .product-card:hover,
+  .collection-card:hover,
+  .resource-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .header .product-card:hover,
+  .header .collection-card:hover,
+  .header .resource-card:hover,
+  .header-drawer .product-card:hover,
+  .header-drawer .collection-card:hover,
+  .header-drawer .resource-card:hover,
+  .predictive-search-results__card .product-card:hover,
+  .predictive-search-results__card .collection-card:hover,
+  .predictive-search-results__card .resource-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .card-hover-effect-scale .product-card:hover,
+  .card-hover-effect-scale .collection-card:hover,
+  .card-hover-effect-scale .resource-card:hover {
+    transform: translateY(-2px) scale(var(--porsche-hover-scale));
+  }
+
+  .card-hover-effect-lift .product-card:hover,
+  .card-hover-effect-lift .collection-card:hover,
+  .card-hover-effect-lift .resource-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card-hover-effect-subtle-zoom .product-card:hover .card-gallery img,
+  .card-hover-effect-subtle-zoom .collection-card:hover .collection-card__image img,
+  .card-hover-effect-subtle-zoom .product-card:hover .product-card__image img,
+  .card-hover-effect-subtle-zoom .resource-card:hover .resource-card__image img {
+    transform: scale(var(--porsche-image-zoom));
+  }
+}
+
+main > .shopify-section {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: porsche-fade-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+main > .shopify-section:nth-child(1) { animation-delay: 0.08s; }
+main > .shopify-section:nth-child(2) { animation-delay: 0.14s; }
+main > .shopify-section:nth-child(3) { animation-delay: 0.2s; }
+main > .shopify-section:nth-child(4) { animation-delay: 0.26s; }
+main > .shopify-section:nth-child(5) { animation-delay: 0.32s; }
+main > .shopify-section:nth-child(6) { animation-delay: 0.38s; }
+main > .shopify-section:nth-child(7) { animation-delay: 0.44s; }
+main > .shopify-section:nth-child(8) { animation-delay: 0.5s; }
+main > .shopify-section:nth-child(9) { animation-delay: 0.56s; }
+main > .shopify-section:nth-child(n+10) { animation-delay: 0.62s; }
+
+@keyframes porsche-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > .shopify-section {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+button,
+.button,
+.btn {
+  transition: background-color var(--porsche-transition), color var(--porsche-transition),
+    border-color var(--porsche-transition), transform 0.2s ease;
+}
+
+button:hover:not(:disabled),
+.button:hover:not(:disabled),
+a.btn:hover {
+  transform: translateY(-1px);
+}
